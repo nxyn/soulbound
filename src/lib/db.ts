@@ -1,13 +1,14 @@
 import Dexie, { type EntityTable } from "dexie";
+import { brand } from "@/lib/brand";
 import { defaultAddons, type AgentRecord, type ChatRecord, type VisionScanRecord } from "@/lib/types";
 
-class AetherDB extends Dexie {
+class LanaDB extends Dexie {
   agents!: EntityTable<AgentRecord, "id">;
   chats!: EntityTable<ChatRecord, "id">;
   scans!: EntityTable<VisionScanRecord, "id">;
 
   constructor() {
-    super("aether-studio");
+    super("lana-studio");
     this.version(1).stores({
       agents: "id, updatedAt, name",
       chats: "id, agentId, updatedAt",
@@ -16,7 +17,7 @@ class AetherDB extends Dexie {
   }
 }
 
-export const db = new AetherDB();
+export const db = new LanaDB();
 
 function id(prefix: string) {
   return `${prefix}_${crypto.randomUUID()}`;
@@ -41,7 +42,7 @@ export async function seedIfEmpty() {
         domain: "support",
         output: "steps",
         knowledgeBase:
-          "Product: Aether Studio.\nPlans: Free (local browser DB), Pro (coming soon).\nCommon issues: agent not saving = IndexedDB blocked; vision fail = image too large; chat empty = missing NARA_API_KEY on server.",
+          `Product: ${brand.appName}.\nPlans: Free (local browser DB), Pro (coming soon).\nCommon issues: agent not saving = IndexedDB blocked; vision fail = image too large; chat empty = missing NARA_API_KEY on server.`,
       },
       createdAt: now,
       updatedAt: now,
@@ -70,7 +71,7 @@ export async function createAgent(partial?: Partial<AgentRecord>) {
   const record: AgentRecord = {
     id: id("agent"),
     name: partial?.name ?? "Untitled agent",
-    description: partial?.description ?? "A custom Agnes agent.",
+    description: partial?.description ?? `A custom ${brand.modelName} agent.`,
     accent: partial?.accent ?? "cyan",
     systemPrompt:
       partial?.systemPrompt ??

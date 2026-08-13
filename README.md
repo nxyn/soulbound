@@ -1,6 +1,8 @@
-# Aether Studio
+# Lana Studio
 
-Build custom AI chat agents and run visual object / disease screening. Agents, chats, and scans live in **your browser** (IndexedDB). The model is Agnes 2.5 Flash via a Nara-compatible OpenAI API.
+School project by **Kirthan Ganesh**, Class **11 B**, **Padma School CBSE**.
+
+Build custom AI chat agents and run visual object / disease screening. Agents, chats, and scans live in **your browser** (IndexedDB). Every agent is powered by **Lana v2**.
 
 ## Features
 
@@ -20,9 +22,9 @@ npm run dev
 
 Required environment variables:
 
-- `NARA_API_KEY` — API key for the Nara router
-- `NARA_BASE_URL` — defaults to `https://router.bynara.id/v1`
-- `NARA_MODEL` — defaults to `agnes-2.5-flash`
+- `NARA_API_KEY` — API key for the model router
+- `NARA_BASE_URL` — router base URL
+- `NARA_MODEL` — model id used by the router
 
 ## Deploy on Vercel
 

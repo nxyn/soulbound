@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import type { AgentAddons, AgentRecord, VisionMode } from "@/lib/types";
 
 const personalityMap: Record<AgentAddons["personality"], string> = {
@@ -37,7 +38,7 @@ const outputMap: Record<AgentAddons["output"], string> = {
 export function composeSystemPrompt(agent: Pick<AgentRecord, "systemPrompt" | "addons" | "name">) {
   const { addons } = agent;
   const blocks = [
-    `You are ${agent.name}, a custom AI agent running on Agnes 2.5 Flash.`,
+    `You are ${agent.name}, a custom AI agent powered by ${brand.modelName}.`,
     agent.systemPrompt.trim(),
     `Personality addon:\n${personalityMap[addons.personality]}`,
     `Domain addon:\n${domainMap[addons.domain]}`,

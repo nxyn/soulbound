@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { addScan, db, seedIfEmpty } from "@/lib/db";
+import { brand } from "@/lib/brand";
 import type { VisionMode, VisionScanRecord } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -93,7 +94,7 @@ export function VisionLab() {
       <div>
         <h1 className="text-3xl font-semibold text-white">Vision lab</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
-          Run Agnes on an image. Object detection maps what is in the frame.
+          Run {brand.modelName} on an image. Object detection maps what is in the frame.
           Disease screen is a visual finding report only — not a diagnosis.
         </p>
       </div>

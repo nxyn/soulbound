@@ -8,6 +8,7 @@ import { ArrowLeft, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { db, getOrCreateChat, saveChat, seedIfEmpty } from "@/lib/db";
+import { brand } from "@/lib/brand";
 import { composeSystemPrompt } from "@/lib/prompts";
 import type { AgentRecord, ChatMessageRecord } from "@/lib/types";
 
@@ -123,7 +124,7 @@ export function AgentChat({ agentId }: { agentId: string }) {
           <p className="text-sm text-zinc-500">{agent.description}</p>
         </div>
         <div className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1 font-mono text-[11px] tracking-wider text-cyan-200">
-          AGNES-2.5-FLASH
+          {brand.modelName}
         </div>
       </div>
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Bot, Eye, Database, Cpu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { brand, creditLine } from "@/lib/brand";
 
 export default function Home() {
   return (
@@ -10,7 +11,7 @@ export default function Home() {
         <div className="absolute -right-16 -top-16 size-72 rounded-full bg-cyan-400/10 blur-3xl" />
         <div className="absolute -bottom-20 left-20 size-72 rounded-full bg-violet-500/10 blur-3xl" />
         <Badge className="mb-6 border-cyan-300/30 bg-cyan-400/10 text-cyan-200">
-          Agnes 2.5 Flash · local browser DB
+          {brand.modelName} · school project
         </Badge>
         <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-6xl">
           Design agents.
@@ -19,10 +20,11 @@ export default function Home() {
           </span>
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-zinc-400">
-          Aether is a private studio for custom chat agents and visual inspection.
-          System prompts, knowledge packs, and conversations live in your browser.
-          The model runs through your Nara router.
+          {brand.appName} is a private studio for custom chat agents and visual
+          inspection. System prompts, knowledge packs, and conversations live in
+          your browser. Every agent is powered by {brand.modelName}.
         </p>
+        <p className="mt-3 text-sm text-zinc-500">{creditLine}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild size="lg" className="bg-cyan-300 text-zinc-950 hover:bg-cyan-200">
             <Link href="/agents">
@@ -66,7 +68,8 @@ export default function Home() {
 
       <section className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/30 px-5 py-4 text-sm text-zinc-400">
         <Cpu className="size-4 text-violet-300" />
-        Model: agnes-2.5-flash · router.bynara.id · Fluid Compute on Vercel
+        Powered by {brand.modelName} · made by {brand.author}, Class {brand.className},{" "}
+        {brand.school}
       </section>
     </div>
   );

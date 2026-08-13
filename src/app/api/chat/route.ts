@@ -1,5 +1,6 @@
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { getChatModel } from "@/lib/ai";
+import { brand } from "@/lib/brand";
 
 export const maxDuration = 60;
 
@@ -19,7 +20,7 @@ export async function POST(req: Request) {
       model: getChatModel(),
       system:
         body.systemPrompt?.trim() ||
-        "You are Aether, a custom AI agent. Be useful, precise, and honest.",
+        `You are Lana, a custom AI agent powered by ${brand.modelName}. Be useful, precise, and honest.`,
       messages: await convertToModelMessages(messages),
     });
 

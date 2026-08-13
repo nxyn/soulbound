@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bot, Eye, Hexagon, Sparkles } from "lucide-react";
+import { brand, creditLine } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -28,7 +29,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </span>
             <div className="leading-tight">
               <div className="font-mono text-[11px] tracking-[0.28em] text-cyan-300/80">
-                AETHER
+                LANA
               </div>
               <div className="text-sm font-medium text-zinc-100">Studio</div>
             </div>
@@ -64,6 +65,15 @@ export function AppShell({ children }: { children: ReactNode }) {
       <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
         {children}
       </main>
+
+      <footer className="relative z-10 border-t border-white/8 bg-black/20">
+        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <span>
+            {brand.appName} · powered by {brand.modelName}
+          </span>
+          <span>{creditLine}</span>
+        </div>
+      </footer>
     </div>
   );
 }
