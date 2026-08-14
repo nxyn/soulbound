@@ -1,12 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ScanSearch, Stethoscope, Upload } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
 import { addScan, db, seedIfEmpty } from "@/lib/db";
-import { brand } from "@/lib/brand";
 import type { VisionMode, VisionScanRecord } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -20,10 +16,9 @@ function fileToDataUrl(file: File) {
 }
 
 export function VisionLab() {
+  const inputRef = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<VisionMode>("objects");
-  const [note, setNote] = useState("");
   const [preview, setPreview] = useState<string | null>(null);
-  const [fileName, setFileName] = useState("");
   const [result, setResult] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -31,7 +26,7 @@ export function VisionLab() {
 
   async function reloadHistory() {
     await seedIfEmpty();
-    const rows = await db.scans.orderBy("createdAt").reverse().limit(8).toArray();
+    const rows = await db.scans.orderBy("createdAt").reverse().limit(6).toArray();
     setHistory(rows);
   }
 
@@ -39,27 +34,7 @@ export function VisionLab() {
     void reloadHistory();
   }, []);
 
-  async function onFile(file: File | undefined) {
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      setError("Please choose an image file.");
-      return;
-    }
-    if (file.size > 4_000_000) {
-      setError("Keep images under 4MB.");
-      return;
-    }
-    setError("");
-    setFileName(file.name);
-    setPreview(await fileToDataUrl(file));
-    setResult("");
-  }
-
-  async function analyze() {
-    if (!preview) {
-      setError("Upload an image first.");
-      return;
-    }
+  async function scanImage(dataUrl: string, name: string, scanMode: VisionMode) {
     setBusy(true);
     setError("");
     setResult("");
@@ -67,19 +42,19 @@ export function VisionLab() {
       const response = await fetch("/api/vision", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mode, image: preview, note }),
+        body: JSON.stringify({ mode: scanMode, image: dataUrl }),
       });
       const data = (await response.json()) as { text?: string; error?: string };
       if (!response.ok) {
-        throw new Error(data.error ?? "Vision request failed");
+        throw new Error(data.error ?? "Scan failed");
       }
-      const text = data.text ?? "";
-      setResult(text);
+      const word = (data.text ?? "UNKNOWN").split(/\s+/)[0]?.toUpperCase() ?? "UNKNOWN";
+      setResult(word);
       await addScan({
-        mode,
-        imageName: fileName || "scan",
-        imageDataUrl: preview,
-        result: text,
+        mode: scanMode,
+        imageName: name || "photo",
+        imageDataUrl: dataUrl,
+        result: word,
       });
       await reloadHistory();
     } catch (scanError) {
@@ -89,120 +64,132 @@ export function VisionLab() {
     }
   }
 
+  async function onFile(file: File | undefined) {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setError("Please pick a photo.");
+      return;
+    }
+    if (file.size > 4_000_000) {
+      setError("Photo is too big. Try one under 4MB.");
+      return;
+    }
+    const dataUrl = await fileToDataUrl(file);
+    setPreview(dataUrl);
+    await scanImage(dataUrl, file.name, mode);
+  }
+
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-semibold text-white">Vision lab</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
-          Run {brand.modelName} on an image. Object detection maps what is in the frame.
-          Disease screen is a visual finding report only — not a diagnosis.
-        </p>
+    <div className="mx-auto max-w-xl space-y-5">
+      <div className="text-center">
+        <h1 className="text-2xl font-semibold text-white">Scan a photo</h1>
+        <p className="mt-1 text-sm text-zinc-400">Tap a picture. Get one word.</p>
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex justify-center gap-2">
         <ModeChip
           active={mode === "objects"}
           onClick={() => setMode("objects")}
           icon={ScanSearch}
-          label="Object detection"
+          label="What is it?"
         />
         <ModeChip
           active={mode === "disease"}
           onClick={() => setMode("disease")}
           icon={Stethoscope}
-          label="Disease screen"
+          label="Health check"
         />
       </div>
 
-      {mode === "disease" ? (
-        <div className="rounded-xl border border-amber-300/20 bg-amber-400/8 px-4 py-3 text-sm text-amber-100">
-          Visual screening only. Do not treat this as medical or veterinary advice.
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        className="hidden"
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          event.target.value = "";
+          void onFile(file);
+        }}
+      />
+
+      {!preview ? (
+        <button
+          type="button"
+          onClick={() => inputRef.current?.click()}
+          className="flex min-h-[22rem] w-full flex-col items-center justify-center rounded-3xl border border-dashed border-cyan-300/30 bg-black/40 text-center"
+        >
+          <span className="mb-4 flex size-16 items-center justify-center rounded-full bg-cyan-300/15 ring-1 ring-cyan-300/40">
+            <Upload className="size-7 text-cyan-200" />
+          </span>
+          <span className="text-lg font-medium text-white">Add a photo</span>
+          <span className="mt-1 text-sm text-zinc-500">Camera or gallery</span>
+        </button>
+      ) : (
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-black">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={preview}
+            alt="Scan"
+            className="max-h-[70vh] w-full object-contain"
+          />
+          {busy ? (
+            <>
+              <div className="absolute inset-0 bg-cyan-300/8" />
+              <div className="lana-scan-line pointer-events-none absolute right-[6%] left-[6%] h-1 rounded-full bg-cyan-300 shadow-[0_0_28px_8px_rgba(34,211,238,0.85)]" />
+              <div className="absolute inset-x-0 bottom-5 text-center text-sm tracking-[0.35em] text-cyan-200">
+                SCANNING
+              </div>
+            </>
+          ) : null}
+          {!busy && result ? (
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/25">
+              <span className="px-4 text-center text-6xl font-black tracking-[0.18em] text-cyan-300 drop-shadow-[0_0_28px_rgba(34,211,238,0.95)] sm:text-7xl">
+                {result}
+              </span>
+            </div>
+          ) : null}
         </div>
+      )}
+
+      {error ? (
+        <p className="text-center text-sm text-red-300">{error}</p>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <section className="space-y-4 rounded-2xl border border-white/10 bg-black/35 p-5">
-          <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/3 px-6 py-10 text-center">
-            <Upload className="mb-3 size-6 text-cyan-300" />
-            <div className="text-sm text-zinc-200">Drop or click to upload</div>
-            <div className="mt-1 text-xs text-zinc-500">PNG, JPG · under 4MB</div>
-            <input
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={(event) => void onFile(event.target.files?.[0])}
-            />
-          </label>
-          {preview ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={preview}
-              alt="Selected for analysis"
-              className="max-h-80 w-full rounded-xl object-contain bg-black/40"
-            />
-          ) : null}
-          <Textarea
-            value={note}
-            onChange={(event) => setNote(event.target.value)}
-            placeholder="Optional context: plant type, symptoms, what to look for..."
-          />
-          <Button
-            onClick={() => void analyze()}
-            disabled={busy}
-            className="bg-cyan-300 text-zinc-950 hover:bg-cyan-200"
-          >
-            {busy ? "Scanning..." : "Run vision model"}
-          </Button>
-          {error ? <p className="text-sm text-red-300">{error}</p> : null}
-        </section>
-
-        <section className="rounded-2xl border border-white/10 bg-black/35 p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-medium text-white">Model output</h2>
-            <Badge variant="secondary">{mode}</Badge>
-          </div>
-          <pre className="min-h-64 whitespace-pre-wrap font-sans text-sm leading-6 text-zinc-300">
-            {result || "Results appear here after a scan."}
-          </pre>
-        </section>
-      </div>
+      {preview ? (
+        <button
+          type="button"
+          onClick={() => inputRef.current?.click()}
+          className="w-full rounded-full bg-cyan-300 py-3 text-sm font-medium text-zinc-950"
+        >
+          Scan another photo
+        </button>
+      ) : null}
 
       {history.length > 0 ? (
-        <section>
-          <h2 className="mb-3 text-sm font-medium text-zinc-300">
-            Recent scans in this browser
-          </h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {history.map((scan) => (
-              <button
-                key={scan.id}
-                type="button"
-                className="overflow-hidden rounded-xl border border-white/10 bg-white/4 text-left"
-                onClick={() => {
-                  setMode(scan.mode);
-                  setPreview(scan.imageDataUrl);
-                  setFileName(scan.imageName);
-                  setResult(scan.result);
-                }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={scan.imageDataUrl}
-                  alt={scan.imageName}
-                  className="h-28 w-full object-cover"
-                />
-                <div className="px-3 py-2">
-                  <div className="text-xs uppercase tracking-wide text-cyan-300">
-                    {scan.mode}
-                  </div>
-                  <div className="truncate text-sm text-zinc-200">
-                    {scan.imageName}
-                  </div>
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
+        <div className="grid grid-cols-3 gap-2">
+          {history.map((scan) => (
+            <button
+              key={scan.id}
+              type="button"
+              className="relative overflow-hidden rounded-2xl border border-white/10"
+              onClick={() => {
+                setMode(scan.mode);
+                setPreview(scan.imageDataUrl);
+                setResult(scan.result);
+                setBusy(false);
+                setError("");
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={scan.imageDataUrl} alt="" className="h-24 w-full object-cover" />
+              <span className="absolute inset-x-0 bottom-0 bg-black/55 py-1 text-center text-[11px] font-bold tracking-widest text-cyan-300">
+                {scan.result}
+              </span>
+            </button>
+          ))}
+        </div>
       ) : null}
     </div>
   );

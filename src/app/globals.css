@@ -128,3 +128,24 @@
     @apply font-sans;
   }
 }
+
+@keyframes lana-scan {
+  0% {
+    top: 6%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    top: 94%;
+    opacity: 0;
+  }
+}
+
+.lana-scan-line {
+  animation: lana-scan 1.35s ease-in-out infinite;
+}

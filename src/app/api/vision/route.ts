@@ -5,6 +5,12 @@ import type { VisionMode } from "@/lib/types";
 
 export const maxDuration = 60;
 
+function toOneWord(text: string) {
+  const match = text.toUpperCase().match(/[A-Z]+/);
+  const word = match?.[0] ?? "UNKNOWN";
+  return word.slice(0, 16);
+}
+
 function parseImagePayload(dataUrl: string) {
   const match = /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/.exec(dataUrl);
   if (!match?.[1] || !match[2]) {
@@ -43,8 +49,8 @@ export async function POST(req: Request) {
             {
               type: "text",
               text: userNote
-                ? `Analyze this image. Extra context from the user: ${userNote}`
-                : "Analyze this image thoroughly.",
+                ? `Label this photo in one word. Extra hint: ${userNote}`
+                : "Label this photo in one word.",
             },
             {
               type: "image",
@@ -56,7 +62,10 @@ export async function POST(req: Request) {
       ],
     });
 
-    return Response.json({ text: result.text, mode });
+    const raw = result.text;
+    const word = toOneWord(raw);
+
+    return Response.json({ text: word, mode });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Vision failed";
     return Response.json({ error: message }, { status: 500 });

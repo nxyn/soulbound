@@ -8,9 +8,9 @@ import { brand, creditLine } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/", label: "Studio", icon: Sparkles },
-  { href: "/agents", label: "Agents", icon: Bot },
-  { href: "/vision", label: "Vision", icon: Eye },
+  { href: "/", label: "Home", icon: Sparkles },
+  { href: "/agents", label: "Chatbots", icon: Bot },
+  { href: "/vision", label: "Scan", icon: Eye },
 ];
 
 export function AppShell({ children }: { children: ReactNode }) {

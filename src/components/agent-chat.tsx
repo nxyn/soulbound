@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { DefaultChatTransport } from "ai";
 import { useChat } from "@ai-sdk/react";
-import { ArrowLeft, Send } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { db, getOrCreateChat, saveChat, seedIfEmpty } from "@/lib/db";
@@ -118,7 +118,7 @@ export function AgentChat({ agentId }: { agentId: string }) {
             href="/agents"
             className="mb-1 inline-flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-200"
           >
-            <ArrowLeft className="size-3" /> Agents
+            <ArrowLeft className="size-3" /> Chatbots
           </Link>
           <h1 className="text-xl font-semibold text-white">{agent.name}</h1>
           <p className="text-sm text-zinc-500">{agent.description}</p>
@@ -131,8 +131,7 @@ export function AgentChat({ agentId }: { agentId: string }) {
       <div className="flex-1 space-y-4 overflow-y-auto px-5 py-6">
         {messages.length === 0 ? (
           <div className="rounded-xl border border-dashed border-white/12 p-6 text-sm text-zinc-500">
-            Start a conversation. This agent will use your system prompt, knowledge
-            pack, and attached data.
+            Start a conversation. Type a message below.
           </div>
         ) : (
           messages.map((message) => (
@@ -169,8 +168,8 @@ export function AgentChat({ agentId }: { agentId: string }) {
           <Textarea
             value={input}
             onChange={(event) => setInput(event.target.value)}
-            placeholder={`Message ${agent.name}...`}
-            className="min-h-16"
+            placeholder={`Type a message...`}
+            className="min-h-12"
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault();
@@ -186,7 +185,7 @@ export function AgentChat({ agentId }: { agentId: string }) {
             disabled={busy}
             className="self-end bg-cyan-300 text-zinc-950 hover:bg-cyan-200"
           >
-            <Send className="size-4" />
+            Send
           </Button>
         </div>
       </form>

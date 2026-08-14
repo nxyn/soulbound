@@ -98,7 +98,7 @@ export function AgentStudio() {
     <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
       <aside className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-medium text-zinc-300">Your agents</h2>
+          <h2 className="text-sm font-medium text-zinc-300">My chatbots</h2>
           <Button size="sm" variant="ghost" onClick={() => load("new")}>
             <Plus className="size-4" />
             New
@@ -132,9 +132,9 @@ export function AgentStudio() {
       <section className="rounded-2xl border border-white/10 bg-black/30 p-5 sm:p-7">
         <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-semibold text-white">Agent builder</h1>
+            <h1 className="text-2xl font-semibold text-white">Make a chatbot</h1>
             <p className="mt-1 text-sm text-zinc-400">
-              System prompt plus stacked addons. Saved locally in IndexedDB.
+              Give it a name and tell it how to talk. Tap Chat when you are ready.
             </p>
           </div>
           {selectedId !== "new" && (
@@ -149,14 +149,14 @@ export function AgentStudio() {
 
         <div className="grid gap-5">
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Name">
+            <Field label="Chatbot name">
               <Input
                 value={draft.name}
                 onChange={(event) => setDraft({ ...draft, name: event.target.value })}
-                placeholder="Nightshift triage"
+                placeholder="Study buddy"
               />
             </Field>
-            <Field label="Accent">
+            <Field label="Color">
               <Select
                 value={draft.accent}
                 onValueChange={(value) => setDraft({ ...draft, accent: value })}
@@ -173,34 +173,34 @@ export function AgentStudio() {
             </Field>
           </div>
 
-          <Field label="Short description">
-            <Input
+          <Field label="What is this chatbot for?">
+              <Input
               value={draft.description}
               onChange={(event) =>
                 setDraft({ ...draft, description: event.target.value })
               }
-              placeholder="What this agent is for"
+              placeholder="Helps me with homework"
             />
           </Field>
 
-          <Field label="Core system prompt">
+          <Field label="How should it talk?">
             <Textarea
               value={draft.systemPrompt}
               onChange={(event) =>
                 setDraft({ ...draft, systemPrompt: event.target.value })
               }
-              placeholder="Who the agent is, how it should behave, what it must never do..."
+              placeholder="Be kind. Explain things simply. Ask if I get stuck."
               className="min-h-36"
             />
           </Field>
 
           <div>
             <div className="mb-3 flex items-center gap-2">
-              <h3 className="text-sm font-medium text-zinc-200">Prompt addons</h3>
-              <Badge variant="secondary">stacked into the system prompt</Badge>
+              <h3 className="text-sm font-medium text-zinc-200">Extra style</h3>
+              <Badge variant="secondary">optional</Badge>
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
-              <Field label="Personality">
+              <Field label="Talk like">
                 <Select
                   value={draft.addons.personality}
                   onValueChange={(value) =>
@@ -219,7 +219,7 @@ export function AgentStudio() {
                   </SelectContent>
                 </Select>
               </Field>
-              <Field label="Domain">
+              <Field label="Topic">
                 <Select
                   value={draft.addons.domain}
                   onValueChange={(value) =>
@@ -239,7 +239,7 @@ export function AgentStudio() {
                   </SelectContent>
                 </Select>
               </Field>
-              <Field label="Output">
+              <Field label="Answer style">
                 <Select
                   value={draft.addons.output}
                   onValueChange={(value) =>
@@ -260,39 +260,39 @@ export function AgentStudio() {
             </div>
           </div>
 
-          <Field label="Knowledge pack">
+          <Field label="Notes it should remember">
             <Textarea
               value={draft.addons.knowledgeBase}
               onChange={(event) =>
                 patchAddons({ knowledgeBase: event.target.value })
               }
-              placeholder="FAQs, product rules, policies, brand voice..."
+              placeholder="Facts, rules, or homework topics"
               className="min-h-28"
             />
           </Field>
 
-          <Field label="Attached data">
+          <Field label="Extra data">
             <Textarea
               value={draft.addons.dataContext}
               onChange={(event) => patchAddons({ dataContext: event.target.value })}
-              placeholder="CSV snippets, notes, inventory, user profiles the agent should use..."
+              placeholder="Paste any extra info here"
               className="min-h-28"
             />
           </Field>
 
           <div className="grid gap-4 sm:grid-cols-3">
             <Toggle
-              label="Safety guardrails"
+              label="Stay safe"
               checked={draft.addons.guardrails}
               onChange={(checked) => patchAddons({ guardrails: checked })}
             />
             <Toggle
-              label="Cite uncertainty"
+              label="Say if unsure"
               checked={draft.addons.citeUncertainty}
               onChange={(checked) => patchAddons({ citeUncertainty: checked })}
             />
             <Toggle
-              label="Prefer attached data"
+              label="Use my notes"
               checked={draft.addons.memoryOfData}
               onChange={(checked) => patchAddons({ memoryOfData: checked })}
             />
@@ -300,7 +300,7 @@ export function AgentStudio() {
 
           <div className="flex flex-wrap items-center gap-3">
             <Button onClick={() => void onSave()} className="bg-cyan-300 text-zinc-950 hover:bg-cyan-200">
-              Save agent
+              Save chatbot
             </Button>
             {selectedId !== "new" && (
               <>

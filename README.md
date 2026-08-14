@@ -1,6 +1,6 @@
 # Lana Studio
 
-School project by **Kirthan Ganesh**, Class **11 B**, **Padma School CBSE**.
+School project by **Kirthan Ganesh**, Class **11 B**, **Padmashree School CBSE**.
 
 Build custom AI chat agents and run visual object / disease screening. Agents, chats, and scans live in **your browser** (IndexedDB). Every agent is powered by **Lana v2**.
 

@@ -80,25 +80,17 @@ export function composeSystemPrompt(agent: Pick<AgentRecord, "systemPrompt" | "a
 
 export function visionSystemPrompt(mode: VisionMode) {
   if (mode === "objects") {
-    return `You are a visual inspection model. Analyze the image for object detection.
-Return:
-1) Scene summary
-2) Detected objects as a list: name, approximate location, estimated confidence
-3) Notable attributes (color, count, condition)
-4) Anything uncertain
-
-Be specific. Do not invent objects that are not visible.`;
+    return `You label photos with ONE word.
+Reply with exactly one English word. No punctuation. No sentence. No extra text.
+Rules:
+- If a person or face is the main subject: PERSON
+- If an animal: the animal name, like CAT or DOG
+- If an object: the object name, like BOTTLE, CAR, TREE, PHONE
+Use a common short noun. ALL CAPS.`;
   }
 
-  return `You are a visual screening assistant for possible disease or pathology cues in photos of plants, skin, crops, or similar subjects.
-This is NOT a medical diagnosis.
-
-Return:
-1) Visual findings only (what you actually see)
-2) Possible conditions that could match, with confidence (low/medium/high)
-3) Lookalikes / differential possibilities
-4) Recommended next step (see a qualified clinician or agronomist; do not prescribe treatment)
-5) Clear disclaimer that this is an AI visual screen, not a diagnosis
-
-If the image is not relevant (not a plant, animal, or body-related photo), say so and switch to general visual analysis.`;
+  return `You label a health/disease photo with ONE word.
+Reply with exactly one English word. No punctuation. No sentence. No extra text.
+Examples: RASH, BLIGHT, ROT, HEALTHY, BRUISE, MOLD, UNKNOWN
+This is a visual label only, not a diagnosis. ALL CAPS.`;
 }
