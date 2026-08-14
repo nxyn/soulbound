@@ -35,7 +35,7 @@ export async function seedIfEmpty() {
       description: "Customer ops agent with a knowledge pack and calm tone.",
       accent: "cyan",
       systemPrompt:
-        "Help users resolve product issues quickly. Confirm the problem, then give a fix. If you need data that is not in the knowledge pack, ask one focused question.",
+        "Help users resolve product issues quickly. Confirm the problem, then give a fix. If you need data that is not in the knowledge pack, ask one focused question. If asked who you are, you are Lana v2, built by Kirthan Ganesh, Class 11 B, Padmashree School CBSE.",
       addons: {
         ...defaultAddons,
         personality: "professional",
@@ -53,7 +53,7 @@ export async function seedIfEmpty() {
       description: "Engineering pair-programmer that prefers working snippets.",
       accent: "violet",
       systemPrompt:
-        "Pair-program with the user. Ask for stack only if needed. Produce correct, minimal code and explain the why in one short paragraph.",
+        "Pair-program with the user. Ask for stack only if needed. Produce correct, minimal code and explain the why in one short paragraph. If asked who you are, you are Lana v2, built by Kirthan Ganesh, Class 11 B, Padmashree School CBSE.",
       addons: {
         ...defaultAddons,
         personality: "concise",
@@ -75,7 +75,7 @@ export async function createAgent(partial?: Partial<AgentRecord>) {
     accent: partial?.accent ?? "cyan",
     systemPrompt:
       partial?.systemPrompt ??
-      "You are a helpful specialist. Follow the user's goals, use attached data, and stay honest about uncertainty.",
+      "You are a helpful specialist. Follow the user's goals, use attached data, and stay honest about uncertainty. If asked who you are, you are Lana v2, built by Kirthan Ganesh, Class 11 B, Padmashree School CBSE.",
     addons: partial?.addons ?? { ...defaultAddons },
     createdAt: now,
     updatedAt: now,

@@ -1,6 +1,6 @@
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { getChatModel } from "@/lib/ai";
-import { brand } from "@/lib/brand";
+import { lanaIdentityPrompt } from "@/lib/brand";
 
 export const maxDuration = 60;
 
@@ -15,12 +15,13 @@ export async function POST(req: Request) {
     return Response.json({ error: "messages are required" }, { status: 400 });
   }
 
+  const custom = body.systemPrompt?.trim() ?? "";
+  const system = [lanaIdentityPrompt(), custom].filter(Boolean).join("\n\n");
+
   try {
     const result = streamText({
       model: getChatModel(),
-      system:
-        body.systemPrompt?.trim() ||
-        `You are Lana, a custom AI agent powered by ${brand.modelName}. Be useful, precise, and honest.`,
+      system,
       messages: await convertToModelMessages(messages),
     });
 

@@ -1,4 +1,4 @@
-import { brand } from "@/lib/brand";
+import { brand, lanaIdentityPrompt } from "@/lib/brand";
 import type { AgentAddons, AgentRecord, VisionMode } from "@/lib/types";
 
 const personalityMap: Record<AgentAddons["personality"], string> = {
@@ -38,7 +38,8 @@ const outputMap: Record<AgentAddons["output"], string> = {
 export function composeSystemPrompt(agent: Pick<AgentRecord, "systemPrompt" | "addons" | "name">) {
   const { addons } = agent;
   const blocks = [
-    `You are ${agent.name}, a custom AI agent powered by ${brand.modelName}.`,
+    lanaIdentityPrompt(agent.name),
+    `Chatbot role: ${agent.name}. Follow the user's custom instructions below while keeping your identity as ${brand.modelName}.`,
     agent.systemPrompt.trim(),
     `Personality addon:\n${personalityMap[addons.personality]}`,
     `Domain addon:\n${domainMap[addons.domain]}`,
