@@ -138,10 +138,10 @@ export function AgentStudio() {
             </p>
           </div>
           {selectedId !== "new" && (
-            <Button asChild>
+            <Button asChild className="bg-cyan-300 text-zinc-950 hover:bg-cyan-200">
               <Link href={`/agents/${selectedId}`}>
                 <MessageSquare className="size-4" />
-                Chat
+                Open chat
               </Link>
             </Button>
           )}

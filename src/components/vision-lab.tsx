@@ -105,7 +105,6 @@ export function VisionLab() {
         ref={inputRef}
         type="file"
         accept="image/*"
-        capture="environment"
         className="hidden"
         onChange={(event) => {
           const file = event.target.files?.[0];
@@ -124,7 +123,7 @@ export function VisionLab() {
             <Upload className="size-7 text-cyan-200" />
           </span>
           <span className="text-lg font-medium text-white">Add a photo</span>
-          <span className="mt-1 text-sm text-zinc-500">Camera or gallery</span>
+          <span className="mt-1 text-sm text-zinc-500">Pick a photo from your files</span>
         </button>
       ) : (
         <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-black">

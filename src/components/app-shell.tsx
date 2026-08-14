@@ -3,13 +3,14 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bot, Eye, Hexagon, Sparkles } from "lucide-react";
+import { Bot, Eye, Hexagon, MessageCircle, Sparkles } from "lucide-react";
 import { brand, creditLine } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/", label: "Home", icon: Sparkles },
   { href: "/agents", label: "Chatbots", icon: Bot },
+  { href: "/chat", label: "Chat", icon: MessageCircle },
   { href: "/vision", label: "Scan", icon: Eye },
 ];
 
