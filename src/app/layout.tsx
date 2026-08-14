@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: brand.appName,
-  description: `School project by ${brand.author}, Class ${brand.className}, ${brand.school}. Build custom AI agents and run visual object and disease screening with ${brand.modelName}.`,
+  description: `School project by ${brand.author}, Class ${brand.className}, ${brand.school}. Chatbots and photo scan powered by ${brand.modelName}.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
